@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #FFFFFF;
+    --surface: #FFFFFF;
+    
+    --primary: #FF5533;
+    --primary-hover: #FF6647;
+    --primary-soft: #FFE352;
+
+    --success: #2F9E44;
+    --success-dark: #2F9E44;
+    --success-soft: #EAF7EC;
+
+    --soft: #F6F6F6;
+    --soft-hover: #EFEFEF;
+
+    --text-primary: #181818;
+    --text-secondary: #666666;
+    --text-muted: #999999;
+
+    --divider: #EAEAEA;
+    --border-control: #DCDCDC;
+
+    --danger: #E5484D;
+    --warning: #FFE352;
+    --rating: #FFB020;
+  }
+
+  * {
+    border-color: var(--divider);
+  }
+
+  html, body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom Utility Classes for Basra.pk Clean Inter Typography & Marketplace system */
+.font-regular { font-weight: 400; }
+.font-medium { font-weight: 500; }
+
+.bg-page { background-color: var(--background); }
+.bg-surface { background-color: var(--surface); }
+.bg-soft { background-color: var(--soft); }
+.bg-primary-soft { background-color: var(--primary-soft); }
+
+.text-main { color: var(--text-primary); }
+.text-secondary-subtle { color: var(--text-secondary); }
+.text-muted-subtle { color: var(--text-muted); }
+
+.text-brand-accent { color: var(--primary); }
+.bg-brand-accent { background-color: var(--primary); }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth Infinite Ticker Marquee Keyframes */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }

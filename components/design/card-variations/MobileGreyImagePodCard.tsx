@@ -1,0 +1,125 @@
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Product } from "@/types";
+import { useShop } from "@/lib/context/ShopContext";
+import { useToast } from "@/components/ui/Toast";
+import {
+  FavouriteIcon,
+  StarIcon,
+  Add01Icon,
+  Remove01Icon,
+  ShoppingBag01Icon,
+} from "@/components/ui/Icons";
+import { clsx } from "clsx";
+
+export const MobileGreyImagePodCard: React.FC<{ product: Product }> = ({ product }) => {
+  const { addToCart, toggleWishlist, isInWishlist } = useShop();
+  const { showToast } = useToast();
+  const [qty, setQty] = useState(1);
+
+  const isWishlisted = isInWishlist(product.id);
+
+  const handleWishlist = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleWishlist(product);
+    showToast(isWishlisted ? "Removed from wishlist" : "Saved to wishlist", "info");
+  };
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addToCart(product, product.variants?.[0], qty);
+    showToast(`Added ${qty}x "${product.title}" to cart`, "success");
+  };
+
+  return (
+    <div className="group relative flex flex-col h-full bg-[#F5ECD8] rounded-2xl p-3 space-y-3 transition-colors border border-[#E7DAAF]">
+      {/* Crisp White Media Pod */}
+      <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-[#FFFDF7] p-3 border border-[#E2D4A8]">
+        <div className="relative w-full h-full">
+          <Image
+            src={product.images[0]}
+            alt={product.title}
+            fill
+            sizes="(max-width: 640px) 50vw, 25vw"
+            className="object-contain p-1 group-hover:scale-[1.02] transition-transform duration-200"
+            unoptimized
+          />
+        </div>
+
+        {/* Wishlist Button */}
+        <button
+          onClick={handleWishlist}
+          className="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-[#F5ECD8] text-[#666666] hover:text-[#E5484D] transition-colors flex items-center justify-center border border-[#DFCD98]"
+          aria-label="Wishlist"
+        >
+          <FavouriteIcon
+            size={18}
+            className={clsx(isWishlisted && "fill-[#E5484D] text-[#E5484D]")}
+          />
+        </button>
+      </div>
+
+      {/* Info Body */}
+      <div className="flex flex-col flex-1 space-y-1">
+        <Link href={`/products/${product.slug}`}>
+          <h3 className="text-base font-normal text-[#181818] line-clamp-2 leading-snug">
+            {product.title}
+          </h3>
+        </Link>
+
+        {/* Rating */}
+        <div className="flex items-center gap-1 text-sm font-normal text-[#666666]">
+          <StarIcon size={14} />
+          <span className="text-[#181818] font-medium">{product.rating}</span>
+        </div>
+
+        {/* Price Row */}
+        <div className="pt-1">
+          <span className="text-xl font-medium text-[#181818]">
+            Rs. {product.price.toLocaleString()}
+          </span>
+        </div>
+
+        {/* Quantity + Add Action */}
+        <div className="pt-2 mt-auto flex items-center justify-between gap-2">
+          <div className="flex items-center rounded-lg bg-[#FFFDF7] p-1 border border-[#E2D4A8]">
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setQty((prev) => Math.max(1, prev - 1));
+              }}
+              className="w-7 h-7 flex items-center justify-center text-[#181818] hover:bg-[#F5ECD8] rounded transition-colors"
+            >
+              <Remove01Icon size={14} />
+            </button>
+            <span className="w-6 text-center text-sm font-medium text-[#181818]">{qty}</span>
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setQty((prev) => prev + 1);
+              }}
+              className="w-7 h-7 flex items-center justify-center text-[#181818] hover:bg-[#F5ECD8] rounded transition-colors"
+            >
+              <Add01Icon size={14} />
+            </button>
+          </div>
+
+          <button
+            onClick={handleAddToCart}
+            className="flex-1 h-[38px] rounded-lg bg-[#FF5533] hover:bg-[#FF6647] text-white text-sm font-medium flex items-center justify-center gap-1.5 transition-colors"
+          >
+            <ShoppingBag01Icon size={16} />
+            <span>Add</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
